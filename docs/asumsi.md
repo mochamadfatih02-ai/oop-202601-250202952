@@ -27,4 +27,10 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## Asumsi lain
 
-Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
+- Rumus denda progresif :
+  flat + (flat × hariTerlambat / 15)
+
+  Alasan :
+  Setiap 15 hari keterlambatan menambah satu kali denda flat, sehingga
+  keterlambatan yang lebih lama dikenai denda yang makin berat.
+

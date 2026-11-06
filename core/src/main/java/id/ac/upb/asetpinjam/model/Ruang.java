@@ -24,6 +24,6 @@ public class Ruang extends Aset {
 
     @Override
     public long hitungDenda(int hariTerlambat) {
-        return super.hitungDenda(hariTerlambat);
+        return dendaDasar(hariTerlambat);
     }
 }
