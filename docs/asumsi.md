@@ -20,10 +20,10 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## A-01: batas waktu bentrok
 - Pertanyaan: 09:00-11:00 dan 11:00-13:00 pada aset yang sama bentrok atau tidak?
-- Keputusan: (isi)
-- Alasan: (isi)
-- Dampak ke kode: (isi)
-- Tes yang membuktikan: (isi)
+- Keputusan: Tidak bentrok.
+- Alasan: Peminjaman pertama selesai tepat pukul 11:00, jadi aset sudah bebas saat peminjaman kedua mulai. Rentang waktu saya anggap mulai dari batas awal sampai sebelum batas akhir. Ini juga cocok dengan kebiasaan jadwal ruang kelas, yang boleh berurutan tanpa jeda.
+- Dampak ke kode: Method `bentrok` di `JadwalPeminjaman` memakai perbandingan tegas (`isBefore`): bentrok hanya jika `mulaiBaru < selesaiLama` dan `mulaiLama < selesaiBaru`. Kalau memakai `<=`, waktu yang hanya bersentuhan akan dianggap bentrok.
+- Tes yang membuktikan: `BatasBentrokTest.selesaiSamaDenganMulai`, yang membuat dua peminjaman pada aset yang sama (08:00-10:00 lalu 10:00-12:00) dan menyatakan hasilnya tidak bentrok.
 
 ## Asumsi lain
 
