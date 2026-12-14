@@ -19,7 +19,7 @@ Saya melengkapi tiga exception domain (`PeminjamanBentrokException`, `KuotaHabis
 - Alat yang dipakai: Claude
 - Bagian yang dibantu AI: `StatusTidakSahException`, `PeminjamanBentrokException`, `KuotaHabisException`, `Peminjaman.ubahStatus`, `JadwalPeminjaman.ajukan`, serta penjelasan konsep dan perbaikan error kompilasi.
 - Prompt utama:
-    - bertindaklah sebagai dosen dan jelaskan konsep minggu ke 9 ini dengan bahasa yang sederhana
-    - ada eror (saya menempelkan output erornya)
+    - bertindaklah sebagai dosen dan jelaskan konsep minggu ke 9 ini dengan bahasa yang sederhana.
+    - ada eror (saya menempelkan output erornya).
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: perubahan yang saya lakukan tidak banyak
 - Satu hal yang saya pahami lebih baik sekarang: Jika suatu operasi gagal, objek harus tetap sama seperti sebelum operasi dicoba.
