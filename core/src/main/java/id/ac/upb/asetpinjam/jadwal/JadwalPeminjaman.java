@@ -6,6 +6,10 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import id.ac.upb.asetpinjam.exception.KuotaHabisException;
+import id.ac.upb.asetpinjam.exception.PeminjamanBentrokException;
+import id.ac.upb.asetpinjam.model.JenisAset;
+import id.ac.upb.asetpinjam.model.StatusPeminjaman;
 
 /**
  * Jadwal peminjaman di memori.
@@ -74,11 +78,49 @@ public class JadwalPeminjaman {
     }
 
     /**
-     * TODO minggu 9: periksa lalu tambahkan.
-     * Bentrok: PeminjamanBentrokException. Peminjam sudah memegang {@link #kuotaLaptop()} laptop yang
-     * aktif (status DISETUJUI atau DIPINJAM) dan mengajukan laptop lagi: KuotaHabisException.
+     * minggu 9
      */
-    public void ajukan(Peminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: ajukan");
+public void ajukan(Peminjaman baru) {
+    if (bentrokAktif(baru)) {
+        throw new PeminjamanBentrokException(baru.getAset().getKode());
+    }
+
+    if (adalahLaptop(baru)) {
+        String idPeminjam = baru.getPeminjam().id();
+        int aktif = 0;
+        for (Peminjaman p : daftar) {
+            boolean milikSama = p.getPeminjam().id().equals(idPeminjam);
+            boolean statusAktif = p.getStatus() == StatusPeminjaman.DISETUJUI
+                               || p.getStatus() == StatusPeminjaman.DIPINJAM;
+            if (milikSama && statusAktif && adalahLaptop(p)) {
+                aktif++;
+            }
+        }
+        if (aktif >= kuotaLaptop) {
+            throw new KuotaHabisException(idPeminjam, kuotaLaptop);
+        }
+    }
+
+    daftar.add(baru);
+}
+
+private boolean adalahLaptop(Peminjaman p) {
+    return p.getAset().getJenis() == JenisAset.LAPTOP;
+}
+
+private boolean bentrokAktif(Peminjaman baru) {
+    for (Peminjaman p : daftar) {
+        if (p.getStatus() == StatusPeminjaman.DITOLAK
+                || p.getStatus() == StatusPeminjaman.DIBATALKAN) {
+            continue;
+        }
+        boolean asetSama = p.getAset().getKode().equals(baru.getAset().getKode());
+        boolean tumpangTindih = baru.getMulai().isBefore(p.getSelesai())
+                             && p.getMulai().isBefore(baru.getSelesai());
+        if (asetSama && tumpangTindih) {
+            return true;
+        }
+    }
+    return false;
     }
 }
