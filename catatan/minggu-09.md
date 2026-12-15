@@ -23,3 +23,7 @@ Saya melengkapi tiga exception domain (`PeminjamanBentrokException`, `KuotaHabis
     - ada eror (saya menempelkan output erornya).
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: perubahan yang saya lakukan tidak banyak
 - Satu hal yang saya pahami lebih baik sekarang: Jika suatu operasi gagal, objek harus tetap sama seperti sebelum operasi dicoba.
+
+## Dukumentasi
+![alt text](Assets/minggu9.1.png)
+![alt text](Assets/minggu9.2.png)
