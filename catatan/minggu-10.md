@@ -7,7 +7,7 @@ Saya mengisi `AsetFactory.buat` untuk membuat aset Ruang, Laptop, dan Alat Lab, 
 - Pembuatan aset dikumpulkan di `AsetFactory.buat`, dan data yang salah ditolak sejak awal dengan `IllegalArgumentException` agar objek rusak tidak terbentuk. 
 - `LayananDenda` memakai `AturanDenda` yang disuntikkan lewat konstruktor, sehingga aturan denda (misalnya `DendaFlat` atau `DendaProgresif`) dapat diganti tanpa mengubah kelasnya. 
 - Tes saya mencakup keputusan A-01 di `docs/asumsi.md` (peminjaman yang hanya bersentuhan di batas waktu tidak bentrok), serta factory, strategy, dan denda progresif, tanpa angka rupiah tetap karena denda bergantung pada `Varian`. 
-- Tes yang paling penting menurut saya adalah tes batas bentrok (`mulaiSamaDenganSelesaiTidakBentrok` dan `BatasBentrokTest.selesaiSamaDenganMulai`), karena jika salah, peminjam bisa ditolak padahal aset bebas, atau dua orang memakai aset yang sama bersamaan. Tes validasi factory berikutnya, karena data rusak dapat menyebar ke bagian lain.
+- Tes yang paling penting adalah tes batas bentrok (`mulaiSamaDenganSelesaiTidakBentrok` dan `BatasBentrokTest.selesaiSamaDenganMulai`), karena jika salah, peminjam bisa ditolak padahal aset bebas, atau dua orang memakai aset yang sama bersamaan. Tes validasi factory berikutnya, karena data rusak dapat menyebar ke bagian lain.
 
 ## Kendala
 Kendala saya ada pada saat membuat tes. Tes dosen sudah mencakup banyak skenario factory dan strategy, sehingga sebagian tes saya menguji skenario serupa dengan data dan penulisan sendiri sendiri, sedangkan tes batas bentrok dan denda progresif itu menambah cakupan baru.
