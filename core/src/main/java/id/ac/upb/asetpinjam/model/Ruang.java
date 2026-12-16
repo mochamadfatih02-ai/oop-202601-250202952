@@ -1,6 +1,6 @@
 package id.ac.upb.asetpinjam.model;
 
-/** Minggu 3: aset berupa ruang. Kapasitas harus lebih dari 0 (IllegalArgumentException). */
+/** Minggu 3: aset berupa ruang*/
 public class Ruang extends Aset {
 
     private int kapasitas;
