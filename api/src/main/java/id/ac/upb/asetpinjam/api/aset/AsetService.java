@@ -1,6 +1,9 @@
 package id.ac.upb.asetpinjam.api.aset;
 
+import id.ac.upb.asetpinjam.factory.AsetFactory;
+import id.ac.upb.asetpinjam.model.Aset;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.stereotype.Service;
 
 /**
@@ -17,25 +20,46 @@ public class AsetService {
     }
 
     /**
-     * TODO minggu 12: buat aset dari permintaan lalu simpan.
+     * Minggu 12: buat aset dari permintaan lalu simpan.
      * Minggu 13: kode yang sudah ada melempar AsetSudahAdaException.
      */
     public AsetResponse buat(AsetRequest permintaan) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.buat");
+        Aset aset = AsetFactory.buat(
+                permintaan.jenis(), permintaan.kode(), permintaan.nama(), atribut(permintaan));
+        repository.simpan(aset);
+        return AsetResponse.dari(aset);
     }
 
-    /** TODO minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
+    /** Minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
     public AsetResponse cari(String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.cari");
+        return repository.cariByKode(kode)
+                .map(AsetResponse::dari)
+                .orElseThrow(() -> new AsetTidakDitemukanException(kode));
     }
 
-    /** TODO minggu 12. */
+    /** Minggu 12. */
     public List<AsetResponse> semua() {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.semua");
+        return repository.semua().stream().map(AsetResponse::dari).toList();
     }
 
-    /** TODO minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
+    /** Minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
     public void hapus(String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.hapus");
+        if (!repository.hapus(kode)) {
+            throw new AsetTidakDitemukanException(kode);
+        }
+    }
+
+    // Memilih atribut sesuai jenis, urutannya mengikuti AsetFactory
+    private String[] atribut(AsetRequest p) {
+        if (p.jenis() == null) {
+            return new String[0]; // AsetFactory yang akan menolak
+        }
+        return switch (p.jenis()) {
+            case RUANG -> new String[] {Objects.toString(p.kapasitas(), null)};
+            case LAPTOP -> new String[] {p.spesifikasi(), p.nomorInventaris()};
+            case ALAT_LAB -> new String[] {p.laboratorium(), p.tingkatRisiko()};
+            default -> new String[0];
+        };
     }
 }
+
