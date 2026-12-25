@@ -1,5 +1,15 @@
 package id.ac.upb.asetpinjam.api.error;
 
+import id.ac.upb.asetpinjam.api.aset.AsetSudahAdaException;
+import id.ac.upb.asetpinjam.api.aset.AsetTidakDitemukanException;
+import id.ac.upb.asetpinjam.exception.AsetPinjamException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
@@ -14,4 +24,38 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<KesalahanApi> validasi(MethodArgumentNotValidException e) {
+        Map<String, String> kesalahan = new LinkedHashMap<>();
+        e.getBindingResult().getFieldErrors()
+                .forEach(f -> kesalahan.putIfAbsent(f.getField(), f.getDefaultMessage()));
+        return balas(HttpStatus.BAD_REQUEST, "Validasi gagal", kesalahan);
+    }
+
+    @ExceptionHandler({IllegalArgumentException.class, AsetPinjamException.class})
+    public ResponseEntity<KesalahanApi> aturanDomain(RuntimeException e) {
+        return balas(HttpStatus.BAD_REQUEST, e.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<KesalahanApi> jsonSalah(HttpMessageNotReadableException e) {
+        return balas(HttpStatus.BAD_REQUEST, "Format JSON tidak valid", Map.of());
+    }
+
+    @ExceptionHandler(AsetTidakDitemukanException.class)
+    public ResponseEntity<KesalahanApi> tidakDitemukan(AsetTidakDitemukanException e) {
+        return balas(HttpStatus.NOT_FOUND, e.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(AsetSudahAdaException.class)
+    public ResponseEntity<KesalahanApi> sudahAda(AsetSudahAdaException e) {
+        return balas(HttpStatus.CONFLICT, e.getMessage(), Map.of());
+    }
+
+    private ResponseEntity<KesalahanApi> balas(
+            HttpStatus status, String pesan, Map<String, String> kesalahan) {
+        return ResponseEntity.status(status)
+                .body(new KesalahanApi(status.value(), pesan, kesalahan));
+    }
 }

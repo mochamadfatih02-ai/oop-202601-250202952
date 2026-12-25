@@ -1,16 +1,18 @@
 package id.ac.upb.asetpinjam.api.aset;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 
 /**
  * Minggu 12. Kontrak HTTP:
@@ -31,13 +33,19 @@ public class AsetController {
     }
 
     @PostMapping
-    public ResponseEntity<AsetResponse> buat(@RequestBody AsetRequest permintaan) {
+    public ResponseEntity<AsetResponse> buat(@Valid @RequestBody AsetRequest permintaan) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.buat(permintaan));
     }
 
     @GetMapping
     public List<AsetResponse> semua() {
         return service.semua();
+    }
+
+    @GetMapping(params = "halaman")
+    public Halaman<AsetResponse> perHalaman(
+            @RequestParam int halaman, @RequestParam(defaultValue = "10") int ukuran) {
+        return Halaman.dari(service.semua(), halaman, ukuran);
     }
 
     @GetMapping("/{kode}")
@@ -50,15 +58,6 @@ public class AsetController {
         service.hapus(kode);
         return ResponseEntity.noContent().build();
     }
-
-    @ExceptionHandler(AsetTidakDitemukanException.class)
-    public ResponseEntity<Void> tidakDitemukan() {
-        return ResponseEntity.notFound().build();
-    }
-
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> inputSalah(IllegalArgumentException e) {
-        return ResponseEntity.badRequest().body(e.getMessage());
-    }
 }
+
 
